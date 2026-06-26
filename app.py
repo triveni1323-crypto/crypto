@@ -1,3 +1,4 @@
+import os
 import sqlite3
 from datetime import date
 from pathlib import Path
@@ -11,7 +12,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DATABASE = BASE_DIR / "instance" / "study_companion.db"
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "change-this-secret-key"
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-key")
 
 
 def get_db():
