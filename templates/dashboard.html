@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% set title = "Dashboard" %}
+
+{% block content %}
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">Your study workload, habit consistency, and next priorities.</p>
+    </div>
+    <a class="button" href="{{ url_for('recommendations') }}">View AI Plan</a>
+  </header>
+
+  <section class="grid stats-grid">
+    <div class="card">
+      <div class="stat-label">Total Tasks</div>
+      <div class="stat-value">{{ total_tasks }}</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Completed</div>
+      <div class="stat-value">{{ completed_tasks }}</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Pending</div>
+      <div class="stat-value">{{ pending_tasks }}</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Habit Rate</div>
+      <div class="stat-value">{{ habit_rate }}%</div>
+    </div>
+  </section>
+
+  <section class="grid two-column" style="margin-top: 16px;">
+    <div class="card">
+      <h2>Top AI Suggestions</h2>
+      {% if recommendations %}
+        {% for item in recommendations %}
+          <div class="recommendation">
+            <strong>{{ item.task.subject }}: {{ item.task.topic }}</strong>
+            <span class="muted">{{ item.reason }}</span>
+            <span class="score">Priority {{ item.score }} / 100</span>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="muted">Add pending tasks to generate recommendations.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2>Recent Tasks</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Topic</th>
+            <th>Deadline</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for task in tasks %}
+            <tr>
+              <td>{{ task.subject }}</td>
+              <td>{{ task.topic }}</td>
+              <td>{{ task.deadline }}</td>
+              <td>
+                <span class="pill {{ 'done' if task.completed else 'pending' }}">
+                  {{ "Done" if task.completed else "Pending" }}
+                </span>
+              </td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="4" class="muted">No tasks added yet.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

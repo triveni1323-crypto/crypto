@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% set title = "AI Plan" %}
+
+{% block content %}
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">AI Study Plan</h1>
+      <p class="page-subtitle">Ranked study priorities based on urgency, difficulty, habits, and topic similarity.</p>
+    </div>
+    <div class="inline-actions">
+      <a class="button secondary" href="{{ url_for('tasks') }}">Add Tasks</a>
+      <a class="button secondary" href="{{ url_for('habits') }}">Track Habits</a>
+    </div>
+  </header>
+
+  <section class="card">
+    {% if recommendations %}
+      {% for item in recommendations %}
+        <article class="recommendation">
+          <div>
+            <strong>{{ loop.index }}. {{ item.task.subject }}: {{ item.task.topic }}</strong>
+            <span class="pill pending">{{ item.task.deadline }}</span>
+          </div>
+          <div class="muted">{{ item.reason }}</div>
+          <div>
+            <span class="score">Priority {{ item.score }} / 100</span>
+            <span class="muted"> · Suggested session: {{ item.suggested_minutes }} minutes</span>
+          </div>
+          {% if item.task.notes %}
+            <div class="muted">{{ item.task.notes }}</div>
+          {% endif %}
+        </article>
+      {% endfor %}
+    {% else %}
+      <p class="muted">No AI plan yet. Add at least one pending study task.</p>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% set title = "Habits" %}
+
+{% block content %}
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Habit Tracker</h1>
+      <p class="page-subtitle">Record daily routines that support better studying.</p>
+    </div>
+  </header>
+
+  <section class="grid two-column">
+    <div class="card">
+      <h2>Add Habit Entry</h2>
+      <form method="post">
+        <label>
+          Date
+          <input type="date" name="habit_date" value="{{ today }}" required>
+        </label>
+        <label>
+          Habit
+          <select name="name" required>
+            <option>Revision</option>
+            <option>Reading</option>
+            <option>Exercise</option>
+            <option>Sleep routine</option>
+            <option>Practice test</option>
+          </select>
+        </label>
+        <label>
+          Completed
+          <input type="checkbox" name="completed">
+        </label>
+        <label>
+          Reflection
+          <textarea name="reflection" placeholder="What helped or blocked you today?"></textarea>
+        </label>
+        <button type="submit">Save Habit</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Recent Habits</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Habit</th>
+            <th>Status</th>
+            <th>Reflection</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for habit in habits %}
+            <tr>
+              <td>{{ habit.habit_date }}</td>
+              <td>{{ habit.name }}</td>
+              <td>
+                <span class="pill {{ 'done' if habit.completed else 'pending' }}">
+                  {{ "Done" if habit.completed else "Missed" }}
+                </span>
+              </td>
+              <td>{{ habit.reflection or "-" }}</td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="4" class="muted">No habits logged yet.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

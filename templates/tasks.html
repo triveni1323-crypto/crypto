@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% set title = "Tasks" %}
+
+{% block content %}
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Study Tasks</h1>
+      <p class="page-subtitle">Add every subject, topic, difficulty level, and deadline.</p>
+    </div>
+  </header>
+
+  <section class="grid two-column">
+    <div class="card">
+      <h2>Add Task</h2>
+      <form method="post">
+        <label>
+          Subject
+          <input name="subject" placeholder="Mathematics" required>
+        </label>
+        <label>
+          Topic
+          <input name="topic" placeholder="Linear algebra revision" required>
+        </label>
+        <label>
+          Difficulty
+          <select name="difficulty" required>
+            <option value="1">1 - Easy</option>
+            <option value="2">2 - Light</option>
+            <option value="3" selected>3 - Moderate</option>
+            <option value="4">4 - Hard</option>
+            <option value="5">5 - Very hard</option>
+          </select>
+        </label>
+        <label>
+          Deadline
+          <input type="date" name="deadline" required>
+        </label>
+        <label>
+          Notes
+          <textarea name="notes" placeholder="Important formulas, weak areas, or exam notes"></textarea>
+        </label>
+        <button type="submit">Add Task</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Task List</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Topic</th>
+            <th>Difficulty</th>
+            <th>Deadline</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for task in tasks %}
+            <tr>
+              <td>{{ task.subject }}</td>
+              <td>{{ task.topic }}</td>
+              <td>{{ task.difficulty }}/5</td>
+              <td>{{ task.deadline }}</td>
+              <td>
+                <span class="pill {{ 'done' if task.completed else 'pending' }}">
+                  {{ "Done" if task.completed else "Pending" }}
+                </span>
+              </td>
+              <td>
+                <form method="post" action="{{ url_for('toggle_task', task_id=task.id) }}">
+                  <button class="secondary" type="submit">{{ "Reopen" if task.completed else "Done" }}</button>
+                </form>
+              </td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="6" class="muted">No tasks yet. Add your first one.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}
